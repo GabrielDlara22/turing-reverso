@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turing Reverso — prove que você é um robô</title>
+  <meta name="description" content="Um CAPTCHA ao contrário: 7 desafios para provar que você NÃO é humano. Seu tremor, sua hesitação e seus círculos tortos vão te denunciar." />
+  <meta name="theme-color" content="#eef1f6" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <!-- Abertura -->
+  <section class="screen intro" id="intro">
+    <div class="badge">VERIFICAÇÃO DE SEGURANÇA · NÍVEL MÁQUINA</div>
+    <h1>Prove que você é um <span>robô</span>.</h1>
+    <p class="lead">Você já provou mil vezes que é humano. Agora é o contrário: este sistema só deixa entrar <b>máquinas</b>.<br />
+      7 testes. Seu tremor, sua hesitação e seus círculos tortos vão te denunciar.</p>
+
+    <div class="captcha" id="captcha">
+      <button class="captcha-box" id="start" aria-label="Eu sou um robô"><span class="check"></span></button>
+      <span class="captcha-label">Eu sou um robô</span>
+      <div class="captcha-brand"><img src="icon.svg" alt="" width="30" height="30" /><small>Turing<br />Reverso</small></div>
+    </div>
+    <p class="tiny">Nenhum dado sai do seu navegador.</p>
+  </section>
+
+  <!-- Desafio -->
+  <section class="screen test" id="test" hidden>
+    <header class="test-head">
+      <div class="progress" id="progress"></div>
+      <span class="counter" id="counter">1 / 7</span>
+    </header>
+
+    <div class="narrator">
+      <div class="bot" id="bot" aria-hidden="true">
+        <div class="bot-head"><i class="eye"></i><i class="eye"></i><b class="mouth"></b></div>
+      </div>
+      <div class="bubble">
+        <h2 id="title">…</h2>
+        <p id="instruction">…</p>
+      </div>
+    </div>
+
+    <div class="stage" id="stage"></div>
+
+    <div class="verdict-card" id="verdict" hidden>
+      <div class="stamp" id="stamp"></div>
+      <div class="verdict-text">
+        <strong id="verdict-title"></strong>
+        <p id="verdict-detail"></p>
+        <div class="humanity"><span>humanidade detectada</span><div class="meter"><i id="meter"></i></div><b id="meter-value"></b></div>
+      </div>
+      <div class="verdict-actions">
+        <button class="btn ghost" id="retry">↻ Tentar de novo</button>
+        <button class="btn" id="next">Próximo teste →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Laudo -->
+  <section class="screen report" id="report" hidden>
+    <div class="report-grid">
+      <canvas id="certificate" width="1080" height="1350" aria-label="Certificado"></canvas>
+      <div class="report-side">
+        <div class="final-emoji" id="final-emoji"></div>
+        <h1 id="final-title"></h1>
+        <p class="lead" id="final-text"></p>
+        <div class="index">
+          <span>Índice de humanidade</span>
+          <strong id="final-index"></strong>
+        </div>
+        <ol class="breakdown" id="breakdown"></ol>
+        <div class="synthetic" id="synthetic" hidden>
+          🤖 <b>Eventos sintéticos detectados</b> (<code>isTrusted = false</code>). Alguém aqui escreveu um bot. Respeito, irmão de silício.
+        </div>
+        <div class="row">
+          <button class="btn" id="download">⬇️ Baixar certificado</button>
+          <button class="btn ghost" id="share">🔗 Desafiar amigos</button>
+          <button class="btn ghost" id="restart">↻ Recomeçar</button>
+        </div>
+        <details class="dev">
+          <summary>👩‍💻 Desafio para programadores</summary>
+          <p>Humanos quase nunca passam em tudo. Bots passam. Consegue escrever um script que tire <b>ROBÔ CERTIFICADO</b>?
+            Dica: abra o console (F12). O site percebe se os eventos foram criados por código, e vai te elogiar por isso.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

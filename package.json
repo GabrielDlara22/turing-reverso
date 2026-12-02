@@ -1,0 +1,14 @@
+{
+  "name": "turing-reverso",
+  "version": "1.0.0",
+  "description": "Um CAPTCHA ao contrário: 7 desafios para provar que você é um robô. Zero dependências.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["captcha", "turing-test", "game", "human-computer-interaction", "canvas"]
+}
